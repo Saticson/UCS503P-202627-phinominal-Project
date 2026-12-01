@@ -156,6 +156,75 @@ MNIST Handwritten Digits & $70,000 \times 784$ & label & ONNX CNN (98.9\%) & 3.8
 
 All 32 integration test scenarios passed cleanly with zero failures or flakiness across visible browser runs.
 
+\section{System Diagrams, Schedule, and Test Cases}
+
+\subsection{UML Architecture and Behavioral Diagrams}
+All 8 UML artifacts are maintained in dedicated folders under \texttt{docs/} and embedded below for complete architectural traceability.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{../docs/use-case-diagram/use-case-diagram.png}
+\caption{Use Case Diagram}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{../docs/class-diagram/class-diagram.png}
+\caption{Control Plane Class Diagram}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{../docs/er-diagram/er-diagram.png}
+\caption{Database Entity-Relationship (ER) Diagram}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{../docs/sequence-diagram/sequence-diagram.png}
+\caption{Build and Predict Sequence Diagram}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.90\textwidth]{../docs/collaboration-diagram/collaboration-diagram.png}
+\caption{Control Plane Collaboration Diagram}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{../docs/activity-diagram/activity-diagram.png}
+\caption{End-to-End AutoML and Inference Activity Diagram}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\textwidth]{../docs/data-flow-diagram/dfd-level-0.png}
+\caption{Data Flow Diagram (Level 0: Context)}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{../docs/data-flow-diagram/dfd-level-1.png}
+\caption{Data Flow Diagram (Level 1: Detailed)}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.90\textwidth]{../docs/deployment-diagram/deployment-diagram.png}
+\caption{Deployment Diagram}
+\end{figure}
+
+\subsection{Project Schedule (Gantt Chart)}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{../docs/gantt-chart.png}
+\caption{Sukio Project Gantt Chart (Weeks 1--10)}
+\end{figure}
+
+\subsection{Software Test Cases Specification}
+The complete 31-case software verification specification (covering Datasets, AutoML Training, Leaderboard/SHAP, Prediction Sandbox, Marketplace, ONNX Vision, Hire RFP Bidding, and SOTA XAI) is exported in \texttt{docs/test-cases.pdf} and summarized in Table~\ref{tab:test_suite} above.
+
 \section{Conclusion}
 The Final Stage of \textbf{Sukio} establishes an autonomous, verified Machine Learning Platform:
 \begin{enumerate}[leftmargin=0.7cm]
