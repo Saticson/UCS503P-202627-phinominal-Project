@@ -3,303 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sukio — Machine Learning Solutions Marketplace &amp; AutoML Platform</title>
+    <title>Sukio: Machine Learning Solutions Marketplace &amp; AutoML Platform</title>
     <script src="https://unpkg.com/htmx.org@1.9.10"></script>
     <link rel="stylesheet" href="/css/sukio.css">
-    <style>
-        :root {
-            --bg-color: #0b0f19;
-            --surface: #111827;
-            --surface-variant: #1f2937;
-            --border: #374151;
-            --primary: #a78bfa;
-            --primary-accent: #7c3aed;
-            --text-primary: #f3f4f6;
-            --text-muted: #9ca3af;
-            --success: #34d399;
-            --info: #60a5fa;
-            --warning: #fbbf24;
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-            background: var(--bg-color);
-            color: var(--text-primary);
-            line-height: 1.6;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
-        .navbar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0.85rem 2.5rem;
-            background: var(--surface);
-            border-bottom: 1px solid var(--border);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-        .nav-brand {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            font-weight: 700;
-            font-size: 1.25rem;
-            color: var(--primary);
-            text-decoration: none;
-            letter-spacing: -0.01em;
-        }
-        .nav-links {
-            display: flex;
-            gap: 1.5rem;
-        }
-        .navbar a {
-            color: var(--text-muted);
-            text-decoration: none;
-            font-size: 0.95rem;
-            font-weight: 500;
-            padding: 0.25rem 0.5rem;
-            border-radius: 4px;
-            transition: all 0.15s ease;
-        }
-        .navbar a:hover, .navbar a.active {
-            color: #fff;
-            background: rgba(167, 139, 250, 0.08);
-        }
-        main {
-            max-width: 1250px;
-            width: 100%;
-            margin: 0 auto;
-            padding: 3rem 1.5rem 4rem;
-            flex: 1;
-        }
-        .hero {
-            text-align: center;
-            max-width: 860px;
-            margin: 0 auto 3.5rem;
-        }
-        .hero-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            background: rgba(124, 58, 237, 0.15);
-            border: 1px solid rgba(124, 58, 237, 0.35);
-            color: var(--primary);
-            padding: 0.35rem 0.9rem;
-            border-radius: 9999px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            margin-bottom: 1.5rem;
-        }
-        .hero h1 {
-            font-size: 2.85rem;
-            font-weight: 800;
-            color: #fff;
-            line-height: 1.2;
-            letter-spacing: -0.03em;
-            margin-bottom: 1.25rem;
-        }
-        .hero h1 span {
-            background: linear-gradient(135deg, #c084fc 0%, #a78bfa 50%, #60a5fa 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .hero p {
-            color: var(--text-muted);
-            font-size: 1.15rem;
-            line-height: 1.6;
-            margin-bottom: 2rem;
-        }
-        .hero-actions {
-            display: flex;
-            justify-content: center;
-            gap: 1rem;
-            flex-wrap: wrap;
-        }
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            background: var(--primary-accent);
-            color: #fff;
-            border: none;
-            padding: 0.75rem 1.4rem;
-            border-radius: 8px;
-            font-size: 0.95rem;
-            font-weight: 600;
-            cursor: pointer;
-            text-decoration: none;
-            transition: all 0.15s ease;
-            box-shadow: 0 4px 14px rgba(124, 58, 237, 0.35);
-        }
-        .btn:hover {
-            background: #8b5cf6;
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(124, 58, 237, 0.45);
-        }
-        .btn-secondary {
-            background: var(--surface-variant);
-            border: 1px solid var(--border);
-            color: var(--text-primary);
-            box-shadow: none;
-        }
-        .btn-secondary:hover {
-            border-color: var(--primary);
-            background: #283548;
-            transform: translateY(-2px);
-        }
-        .btn-outline {
-            background: transparent;
-            border: 1px solid var(--border);
-            color: var(--text-muted);
-            box-shadow: none;
-        }
-        .btn-outline:hover {
-            color: #fff;
-            border-color: var(--primary);
-            transform: translateY(-2px);
-        }
-        .grid-stats {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 1.25rem;
-            margin-bottom: 3.5rem;
-        }
-        @media (max-width: 900px) {
-            .grid-stats { grid-template-columns: repeat(2, 1fr); }
-            .hero h1 { font-size: 2.2rem; }
-        }
-        .stat-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 1.5rem;
-            text-align: center;
-            box-shadow: 0 4px 16px rgba(0,0,0,0.25);
-        }
-        .stat-val {
-            font-size: 2.2rem;
-            font-weight: 700;
-            color: #fff;
-            font-family: monospace;
-            margin-bottom: 0.25rem;
-        }
-        .stat-label {
-            font-size: 0.8rem;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: var(--text-muted);
-            font-weight: 600;
-        }
-        .grid-pillars {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1.75rem;
-            margin-bottom: 3rem;
-        }
-        @media (max-width: 960px) {
-            .grid-pillars { grid-template-columns: 1fr; }
-        }
-        .pillar-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 2rem;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.25);
-            transition: all 0.2s ease;
-        }
-        .pillar-card:hover {
-            border-color: var(--primary);
-            transform: translateY(-4px);
-        }
-        .pillar-icon {
-            width: 48px;
-            height: 48px;
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 1.25rem;
-        }
-        .pillar-title {
-            font-size: 1.3rem;
-            font-weight: 700;
-            color: #fff;
-            margin-bottom: 0.75rem;
-        }
-        .pillar-desc {
-            font-size: 0.925rem;
-            color: var(--text-muted);
-            line-height: 1.6;
-            margin-bottom: 1.5rem;
-            flex-grow: 1;
-        }
-        .pillar-link {
-            font-size: 0.9rem;
-            font-weight: 600;
-            color: var(--primary);
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.4rem;
-        }
-        .pillar-link:hover {
-            color: #c084fc;
-        }
-        .features-banner {
-            background: linear-gradient(135deg, rgba(124, 58, 237, 0.12) 0%, rgba(17, 24, 39, 0.9) 100%);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 2rem 2.5rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 1.5rem;
-        }
-    </style>
 </head>
 <body>
-    <nav class="navbar">
-        <a href="/" class="nav-brand">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-            Sukio
-        </a>
-        <div class="nav-links">
-            <a href="/" class="active">Home</a>
-            <a href="/dashboard">Dashboard</a>
-            <a href="/marketplace">Marketplace</a>
-            <a href="/datasets">Datasets</a>
-            <a href="/training">Training</a>
-            <a href="/models">Models</a>
-            <a href="/predict">Predict</a>
-            <a href="/hire">Hire</a>
-        </div>
-    </nav>
+    <nav th:replace="~{fragments/navbar :: navbar('home')}"></nav>
 
     <main>
         <section class="hero">
-            <div class="hero-badge">
-                <span>✦</span> Sukio Machine Learning Platform &amp; Marketplace
-            </div>
-            <h1>Welcome to Sukio &mdash; <span>Build, Buy &amp; Commission</span> ML Models</h1>
+            <h1>Sukio: Build, Buy &amp; Commission ML Models</h1>
             <p>
-                Train high-performance AutoML baselines in seconds, acquire verified pre-trained neural networks in the marketplace, or hire specialist engineers for constrained edge and vision deployments.
+                Train AutoML baselines in seconds, acquire verified pre-trained models in the marketplace, or commission specialist engineers for custom deployments.
             </p>
             <div class="hero-actions">
-                <a href="/marketplace" class="btn">Explore Marketplace Catalog &rarr;</a>
-                <a href="/predict" class="btn btn-secondary">Test Computer Vision Sandbox</a>
-                <a href="/dashboard" class="btn btn-outline">Platform Dashboard</a>
+                <a href="/marketplace" class="btn btn-lg">Explore Marketplace Catalog</a>
+                <a href="/predict" class="btn btn-lg btn-secondary">Test Computer Vision Sandbox</a>
+                <a href="/dashboard" class="btn btn-lg btn-outline">Platform Dashboard</a>
             </div>
         </section>
 
-        <!-- Stats Bar -->
-        <section class="grid-stats">
+        <section class="stats-grid">
             <div class="stat-card">
                 <div class="stat-val" th:text="${marketplaceCount != null ? marketplaceCount : 8}" style="color: var(--primary);">8</div>
                 <div class="stat-label">Marketplace Solutions</div>
@@ -313,62 +37,48 @@
                 <div class="stat-label">Trained Models</div>
             </div>
             <div class="stat-card">
-                <div class="stat-val" style="color: var(--warning); font-size: 1.6rem; line-height: 2.2rem;">READY</div>
+                <div class="stat-val" style="color: var(--warning);">READY</div>
                 <div class="stat-label">AutoML + Vision Engine</div>
             </div>
         </section>
 
-        <!-- Core 3-Funnel Architecture Pillars -->
         <section class="grid-pillars">
-            <!-- 1. Build -->
             <div class="pillar-card">
                 <div>
-                    <div class="pillar-icon" style="background: rgba(124, 58, 237, 0.2); color: var(--primary);">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-                    </div>
                     <h3 class="pillar-title">1. Build: AutoML Studio</h3>
                     <p class="pillar-desc">
-                        Ingest Tabular or Vision datasets with automated data leakage checks. Run Bayesian Optuna sweeps across Random Forest, XGBoost, LightGBM, and neural baselines with TreeSHAP explainability.
+                        Ingest Tabular or Vision datasets with automated data leakage checks. Run sweeps across Random Forest, Gradient Boosting, XGBoost, and LightGBM with SHAP explainability.
                     </p>
                 </div>
                 <a href="/training" class="pillar-link">Launch Training Studio &rarr;</a>
             </div>
 
-            <!-- 2. Buy -->
             <div class="pillar-card">
                 <div>
-                    <div class="pillar-icon" style="background: rgba(52, 211, 153, 0.2); color: var(--success);">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-                    </div>
                     <h3 class="pillar-title">2. Buy: Solutions Catalog</h3>
                     <p class="pillar-desc">
-                        Browse Sukio Verified neural architectures (ResNet-50, MobileNet-V3, YOLOv8) and high-throughput tabular models. Receive instant shortlist recommendations from AutoML in under 60 seconds.
+                        Browse verified neural architectures (ResNet-50, MobileNet-V3, YOLOv8) and tabular models with benchmark metrics and direct artifact downloads.
                     </p>
                 </div>
                 <a href="/marketplace" class="pillar-link">Browse Solutions Catalog &rarr;</a>
             </div>
 
-            <!-- 3. Hire -->
             <div class="pillar-card">
                 <div>
-                    <div class="pillar-icon" style="background: rgba(96, 165, 250, 0.2); color: var(--info);">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                    </div>
                     <h3 class="pillar-title">3. Hire: Commission Board</h3>
                     <p class="pillar-desc">
-                        When off-the-shelf catalog models don't meet strict hardware latency or specialized domain constraints, post a scoped request to certified ML engineers with custom milestone deliverables.
+                        Post a scoped request to ML engineers for strict latency targets, edge quantization, or domain-specific model delivery.
                     </p>
                 </div>
                 <a href="/hire" class="pillar-link">Post Scoped ML Request &rarr;</a>
             </div>
         </section>
 
-        <!-- Fast Action Banner -->
         <section class="features-banner">
             <div>
-                <h3 style="font-size: 1.3rem; font-weight: 700; color: #fff; margin-bottom: 0.35rem;">Test Real-Time Computer Vision Inference</h3>
-                <p style="color: var(--text-muted); font-size: 0.95rem;">
-                    Upload custom images or test benchmark samples (Handwritten Digit 7, PCB Solder Defect, ImageNet Pet) directly in the interactive sandbox.
+                <h3 style="font-size: 1.15rem; font-weight: 700; color: #fff; margin-bottom: 0.35rem;">Test Real-Time Computer Vision Inference</h3>
+                <p style="color: var(--text-muted); font-size: 0.925rem;">
+                    Upload custom images or test benchmark samples directly in the interactive ONNX sandbox.
                 </p>
             </div>
             <a href="/predict" class="btn">Launch Vision Sandbox &rarr;</a>
