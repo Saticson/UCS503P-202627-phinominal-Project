@@ -3,82 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hire ML Experts — Sukio</title>
+    <title>Hire ML Experts: Sukio</title>
     <link rel="stylesheet" href="/css/sukio.css">
-    <style>
-        .commission-item {
-            background: var(--surface-variant);
-            border-radius: 8px;
-            border: 1px solid var(--border);
-            padding: 1.25rem;
-            margin-bottom: 1rem;
-            min-width: 0;
-            overflow: hidden;
-        }
-        .status-open {
-            background: rgba(52, 211, 153, 0.15);
-            color: var(--success);
-            border: 1px solid rgba(52, 211, 153, 0.4);
-        }
-        .status-matched {
-            background: rgba(251, 191, 36, 0.15);
-            color: var(--warning);
-            border: 1px solid rgba(251, 191, 36, 0.4);
-        }
-        .proposal-card {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px dashed var(--border);
-            border-radius: 6px;
-            padding: 0.75rem;
-            margin-top: 0.75rem;
-        }
-        .modal-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(0, 0, 0, 0.75);
-            backdrop-filter: blur(4px);
-            display: none;
-            justify-content: center;
-            align-items: center;
-            z-index: 1000;
-        }
-        .modal-content {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            width: 90%;
-            max-width: 520px;
-            padding: 2rem;
-            max-height: 90vh;
-            overflow-y: auto;
-        }
-    </style>
 </head>
 <body>
-    <nav class="navbar">
-        <a href="/" class="nav-brand">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-            Sukio
-        </a>
-        <div class="nav-links">
-            <a href="/">Home</a>
-            <a href="/dashboard">Dashboard</a>
-            <a href="/marketplace">Marketplace</a>
-            <a href="/datasets">Datasets</a>
-            <a href="/training">Training</a>
-            <a href="/models">Models</a>
-            <a href="/predict">Predict</a>
-            <a href="/hire" class="active">Hire</a>
-        </div>
-    </nav>
+    <nav th:replace="~{fragments/navbar :: navbar('hire')}"></nav>
 
     <main>
         <div class="header-bar">
             <div>
-                <h1>Hire Funnel — Expert Commission Board</h1>
+                <h1>Hire: Expert Commission Board</h1>
                 <p style="color: var(--text-muted); font-size: 0.95rem;">
                     When catalog models or baseline AutoML runs don't meet specialized operational constraints, submit a scoped commission to verified ML engineers.
                 </p>
