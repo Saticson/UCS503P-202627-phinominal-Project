@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+<nav class="navbar" th:fragment="navbar(activePage)">
+    <a href="/" class="nav-brand">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        Sukio
+    </a>
+    <div class="nav-links">
+        <a href="/" th:classappend="${activePage == 'home'} ? 'active'">Home</a>
+        <a href="/dashboard" th:classappend="${activePage == 'dashboard'} ? 'active'">Dashboard</a>
+        <a href="/marketplace" th:classappend="${activePage == 'marketplace'} ? 'active'">Marketplace</a>
+        <a href="/datasets" th:classappend="${activePage == 'datasets'} ? 'active'">Datasets</a>
+        <a href="/training" th:classappend="${activePage == 'training'} ? 'active'">Training</a>
+        <a href="/models" th:classappend="${activePage == 'models'} ? 'active'">Models</a>
+        <a href="/predict" th:classappend="${activePage == 'predict'} ? 'active'">Predict</a>
+        <a href="/hire" th:classappend="${activePage == 'hire'} ? 'active'">Hire</a>
+    </div>
+</nav>
+</body>
+</html>
