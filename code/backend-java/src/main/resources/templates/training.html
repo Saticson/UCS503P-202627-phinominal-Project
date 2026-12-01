@@ -6,69 +6,9 @@
     <title>AutoML Training - Sukio</title>
     <script src="https://unpkg.com/htmx.org@1.9.10"></script>
     <link rel="stylesheet" href="/css/sukio.css">
-    <style>
-        .grid-training {
-            display: grid;
-            grid-template-columns: 1.1fr 1fr;
-            gap: 1.5rem;
-            min-width: 0;
-        }
-        .grid-training > * {
-            min-width: 0;
-        }
-        @media (max-width: 900px) {
-            .grid-training { grid-template-columns: 1fr; }
-        }
-        .checkbox-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 0.5rem;
-            margin-top: 0.25rem;
-        }
-        .checkbox-label {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            background: var(--surface-variant);
-            padding: 0.5rem 0.75rem;
-            border-radius: 6px;
-            border: 1px solid var(--border);
-            cursor: pointer;
-            font-size: 0.85rem;
-        }
-        .progress-bar-container {
-            width: 100%;
-            height: 8px;
-            background: var(--surface-variant);
-            border-radius: 999px;
-            overflow: hidden;
-            margin: 1rem 0;
-        }
-        .progress-bar {
-            height: 100%;
-            width: 0%;
-            background: var(--primary-accent);
-            transition: width 0.3s ease;
-        }
-    </style>
 </head>
 <body>
-    <nav class="navbar">
-        <a href="/" class="nav-brand">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-            Sukio
-        </a>
-        <div class="nav-links">
-            <a href="/">Home</a>
-            <a href="/dashboard">Dashboard</a>
-            <a href="/marketplace">Marketplace</a>
-            <a href="/datasets">Datasets</a>
-            <a href="/training" class="active">Training</a>
-            <a href="/models">Models</a>
-            <a href="/predict">Predict</a>
-            <a href="/hire">Hire</a>
-        </div>
-    </nav>
+    <nav th:replace="~{fragments/navbar :: navbar('training')}"></nav>
 
     <main>
         <div class="header-bar">
@@ -78,7 +18,7 @@
             </div>
         </div>
 
-        <div class="grid-training">
+        <div class="grid-layout grid-layout--equal">
             <div class="card">
                 <h2>Experiment Configuration</h2>
                 <form id="training-form"
@@ -116,25 +56,25 @@
                     <div class="form-group">
                         <label>Candidate Models</label>
                         <div class="checkbox-grid">
-                            <label class="checkbox-label">
+                            <label class="checkbox-item">
                                 <input type="checkbox" name="models_to_train" value="Random Forest" checked /> Random Forest
                             </label>
-                            <label class="checkbox-label">
+                            <label class="checkbox-item">
                                 <input type="checkbox" name="models_to_train" value="XGBoost" checked /> XGBoost
                             </label>
-                            <label class="checkbox-label">
+                            <label class="checkbox-item">
                                 <input type="checkbox" name="models_to_train" value="LightGBM" checked /> LightGBM
                             </label>
-                            <label class="checkbox-label">
+                            <label class="checkbox-item">
                                 <input type="checkbox" name="models_to_train" value="Logistic Regression" checked /> Logistic / Linear
                             </label>
-                            <label class="checkbox-label">
+                            <label class="checkbox-item">
                                 <input type="checkbox" name="models_to_train" value="Gradient Boosting" checked /> Gradient Boosting
                             </label>
-                            <label class="checkbox-label">
+                            <label class="checkbox-item">
                                 <input type="checkbox" name="models_to_train" value="MLP Neural Net" /> MLP Neural Net
                             </label>
-                            <label class="checkbox-label">
+                            <label class="checkbox-item">
                                 <input type="checkbox" name="models_to_train" value="Extra Trees" /> Extra Trees
                             </label>
                         </div>
@@ -182,9 +122,9 @@
                             <span>Target: <strong style="color: #fff;" th:text="${job.targetColumn}">target</strong></span>
                         </div>
 
-                        <div class="progress-bar-container">
-                            <div class="progress-bar"
-                                 th:style="'width: ' + ${job.progress} + '%;' + (${job.status.equalsIgnoreCase('completed')} ? 'background: #34d399;' : '')"></div>
+                        <div class="progress-bar-bg">
+                            <div class="progress-bar-fill"
+                                 th:style="'width: ' + ${job.progress} + '%;' + (${job.status.equalsIgnoreCase('completed')} ? 'background: var(--success);' : '')"></div>
                         </div>
 
                         <div style="display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1rem;">
@@ -201,7 +141,7 @@
                             <div style="display: flex; gap: 0.75rem; margin-top: 1rem; flex-wrap: wrap;">
                                 <a href="/models" class="btn" style="padding: 0.45rem 0.8rem; font-size: 0.85rem; width: auto;">View Leaderboard</a>
                                 <a href="/predict" class="btn btn-secondary" style="padding: 0.45rem 0.8rem; font-size: 0.85rem; width: auto;">Test Inference</a>
-                                <a id="btn-find-better-model" href="/marketplace?recommend=true" class="btn" style="background: rgba(124, 58, 237, 0.25); border: 1px solid var(--primary); padding: 0.45rem 0.8rem; font-size: 0.85rem; width: auto;">Find a Better Model in Marketplace &rarr;</a>
+                                <a id="btn-find-better-model" href="/marketplace?recommend=true" class="btn btn-sm btn-secondary">Find a Better Model in Marketplace &rarr;</a>
                             </div>
                         </div>
 
