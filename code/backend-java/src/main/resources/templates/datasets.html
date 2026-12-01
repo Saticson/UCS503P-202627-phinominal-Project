@@ -8,22 +8,7 @@
     <link rel="stylesheet" href="/css/sukio.css">
 </head>
 <body>
-    <nav class="navbar">
-        <a href="/" class="nav-brand">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-            Sukio
-        </a>
-        <div class="nav-links">
-            <a href="/">Home</a>
-            <a href="/dashboard">Dashboard</a>
-            <a href="/marketplace">Marketplace</a>
-            <a href="/datasets" class="active">Datasets</a>
-            <a href="/training">Training</a>
-            <a href="/models">Models</a>
-            <a href="/predict">Predict</a>
-            <a href="/hire">Hire</a>
-        </div>
-    </nav>
+    <nav th:replace="~{fragments/navbar :: navbar('datasets')}"></nav>
 
     <main>
         <div class="header-bar">
@@ -46,7 +31,7 @@
                         <div class="form-group">
                             <label>File (CSV or Excel)</label>
                             <input type="file" id="dataset-file-input" name="file" accept=".csv, .xlsx, .xls, .gz" required onchange="handleDatasetFileSelection(this)" />
-                            <div id="sniff-status" style="display: none; margin-top: 0.5rem; font-size: 0.8rem; padding: 0.5rem 0.75rem; border-radius: 6px; background: rgba(167, 139, 250, 0.1); border: 1px solid rgba(167, 139, 250, 0.3); color: var(--primary);"></div>
+                            <div id="sniff-status" style="display: none; margin-top: 0.5rem; font-size: 0.8rem; padding: 0.5rem 0.75rem; border-radius: 6px; background: rgba(96, 165, 250, 0.1); border: 1px solid rgba(96, 165, 250, 0.3); color: var(--primary);"></div>
                         </div>
                         <div class="form-group">
                             <label>Dataset Name (Optional)</label>
@@ -149,7 +134,7 @@
                                 </tr>
                                 <tr th:each="ds : ${datasets}">
                                     <td>
-                                        <span class="badge" style="background: rgba(167, 139, 250, 0.15); color: var(--primary); font-family: monospace; font-size: 0.85rem;" th:text="'#' + ${ds.id}">#1</span>
+                                        <span class="badge" style="background: rgba(96, 165, 250, 0.15); color: var(--primary); font-family: monospace; font-size: 0.85rem;" th:text="'#' + ${ds.id}">#1</span>
                                     </td>
                                     <td style="font-weight: 600; color: #fff;">
                                         <span th:text="${ds.name}">Titanic Survival</span>
