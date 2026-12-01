@@ -1,0 +1,28 @@
+@startgantt
+printscale weekly
+Project starts 2026-08-26
+saturday are closed
+sunday are closed
+
+title Sukio (UCS503P) Project Schedule - Weeks 1 to 10
+
+-- Phase 1: Foundation & Proposal --
+[W1: Project Kickoff & Spring Boot Setup] starts 2026-08-26 and lasts 5 days
+[W2: Pipeline Spec & Schema Ingestion] starts 2026-09-02 and lasts 5 days
+[W3: Domain Entities, DB & Auth Filter] starts 2026-09-09 and lasts 5 days
+[W4: Async AutoML Engine & Apache POI] starts 2026-09-16 and lasts 5 days
+
+-- Mid-Semester Examination Break --
+[Mid-Semester Exam Gap] starts 2026-09-21 and lasts 14 days
+[Mid-Semester Exam Gap] is colored in #CBD5E1
+
+-- Phase 2: Prototype Stage --
+[W5: REST Controllers & Obsidian UI] starts 2026-10-05 and lasts 5 days
+[W6: Prototype Delivery & Playwright QA] starts 2026-10-12 and lasts 5 days
+
+-- Phase 3: Marketplace, Hire & SOTA ML --
+[W7: Marketplace Buy Funnel & Catalog] starts 2026-10-19 and lasts 5 days
+[W8: Hire Funnel & Multi-Bidder RFP] starts 2026-10-26 and lasts 5 days
+[W9: Embedded Smile 3.0 & XAI Engine] starts 2026-11-02 and lasts 5 days
+[W10: ONNX Vision, Final Report & Docs] starts 2026-11-09 and lasts 5 days
+@endgantt
