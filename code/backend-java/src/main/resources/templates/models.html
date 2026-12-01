@@ -8,22 +8,7 @@
     <link rel="stylesheet" href="/css/sukio.css">
 </head>
 <body>
-    <nav class="navbar">
-        <a href="/" class="nav-brand">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-            Sukio
-        </a>
-        <div class="nav-links">
-            <a href="/">Home</a>
-            <a href="/dashboard">Dashboard</a>
-            <a href="/marketplace">Marketplace</a>
-            <a href="/datasets">Datasets</a>
-            <a href="/training">Training</a>
-            <a href="/models" class="active">Models</a>
-            <a href="/predict">Predict</a>
-            <a href="/hire">Hire</a>
-        </div>
-    </nav>
+    <nav th:replace="~{fragments/navbar :: navbar('models')}"></nav>
 
     <main>
         <div class="header-bar">
