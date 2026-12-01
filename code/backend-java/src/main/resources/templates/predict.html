@@ -3,119 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inference &amp; Computer Vision Sandbox — Sukio</title>
+    <title>Inference &amp; Computer Vision Sandbox: Sukio</title>
     <script src="https://unpkg.com/htmx.org@1.9.10"></script>
     <link rel="stylesheet" href="/css/sukio.css">
-    <style>
-        .tabs-nav {
-            display: flex;
-            gap: 0.5rem;
-            border-bottom: 1px solid var(--border);
-            margin-bottom: 2rem;
-            flex-wrap: wrap;
-        }
-        .tab-btn {
-            background: transparent;
-            border: none;
-            border-bottom: 2px solid transparent;
-            color: var(--text-muted);
-            padding: 0.75rem 1.25rem;
-            font-size: 0.95rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.15s ease;
-        }
-        .tab-btn:hover { color: #fff; }
-        .tab-btn.active {
-            color: var(--primary);
-            border-bottom-color: var(--primary);
-        }
-        .tab-content { display: none; }
-        .tab-content.active { display: block; }
-        .grid-predict {
-            display: grid;
-            grid-template-columns: 1.1fr 1fr;
-            gap: 1.5rem;
-            min-width: 0;
-        }
-        .grid-predict > * {
-            min-width: 0;
-        }
-        @media (max-width: 900px) {
-            .grid-predict { grid-template-columns: 1fr; }
-        }
-        .result-box {
-            background: var(--surface-variant);
-            border-radius: 8px;
-            padding: 1.5rem;
-            border: 1px solid var(--border);
-            margin-top: 1rem;
-            min-width: 0;
-        }
-        .result-val {
-            font-size: 1.8rem;
-            font-weight: 700;
-            color: var(--success);
-            font-family: monospace;
-            margin: 0.5rem 0;
-            word-break: break-all;
-        }
-        .upload-dropzone {
-            border: 2px dashed var(--border);
-            border-radius: 8px;
-            padding: 2rem 1rem;
-            text-align: center;
-            cursor: pointer;
-            background: rgba(31, 41, 55, 0.4);
-            transition: border-color 0.15s ease;
-        }
-        .upload-dropzone:hover { border-color: var(--primary); }
-        .sample-buttons {
-            display: flex;
-            gap: 0.5rem;
-            flex-wrap: wrap;
-            margin-top: 0.75rem;
-        }
-        .preview-img {
-            max-width: 100%;
-            height: 140px;
-            object-fit: contain;
-            border-radius: 6px;
-            border: 1px solid var(--border);
-            background: #000;
-            display: block;
-            margin: 0.5rem 0;
-        }
-        .prob-bar {
-            background: rgba(255,255,255,0.05);
-            border-radius: 4px;
-            height: 8px;
-            overflow: hidden;
-            margin-top: 0.25rem;
-        }
-        .prob-fill {
-            background: var(--primary);
-            height: 100%;
-        }
-    </style>
 </head>
 <body>
-    <nav class="navbar">
-        <a href="/" class="nav-brand">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-            Sukio
-        </a>
-        <div class="nav-links">
-            <a href="/">Home</a>
-            <a href="/dashboard">Dashboard</a>
-            <a href="/marketplace">Marketplace</a>
-            <a href="/datasets">Datasets</a>
-            <a href="/training">Training</a>
-            <a href="/models">Models</a>
-            <a href="/predict" class="active">Predict</a>
-            <a href="/hire">Hire</a>
-        </div>
-    </nav>
+    <nav th:replace="~{fragments/navbar :: navbar('predict')}"></nav>
 
     <main>
         <div class="header-bar">
@@ -126,14 +19,14 @@
         </div>
 
         <div class="tabs-nav">
-            <button class="tab-btn active" id="tab-btn-tabular" onclick="switchTab('tabular')">📊 Tabular Inference (JSON)</button>
-            <button class="tab-btn" id="tab-btn-vision" onclick="switchTab('vision')">👁 Computer Vision (Grad-CAM)</button>
-            <button class="tab-btn" id="tab-btn-nlp" onclick="switchTab('nlp')">📝 NLP Text Saliency</button>
+            <button class="tab-btn active" id="tab-btn-tabular" onclick="switchTab('tabular')">Tabular Inference (JSON)</button>
+            <button class="tab-btn" id="tab-btn-vision" onclick="switchTab('vision')">Computer Vision (Grad-CAM)</button>
+            <button class="tab-btn" id="tab-btn-nlp" onclick="switchTab('nlp')">NLP Text Saliency</button>
         </div>
 
         <!-- ================= TABULAR TAB ================= -->
         <div id="tab-tabular" class="tab-content active">
-            <div class="grid-predict">
+            <div class="grid-layout grid-layout--equal">
                 <div class="card">
                     <h2>Tabular Request Vector</h2>
                     <form id="predict-form"
@@ -189,7 +82,7 @@
                             </div>
 
                             <!-- SOTA Conformal Prediction Set -->
-                            <div th:if="${prediction.conformalPredictionSet != null}" style="margin-top: 0.85rem; padding: 0.5rem 0.75rem; background: rgba(167, 139, 250, 0.12); border: 1px solid rgba(167, 139, 250, 0.35); border-radius: 6px; font-size: 0.85rem;">
+                            <div th:if="${prediction.conformalPredictionSet != null}" style="margin-top: 0.85rem; padding: 0.5rem 0.75rem; background: rgba(96, 165, 250, 0.12); border: 1px solid rgba(96, 165, 250, 0.35); border-radius: 6px; font-size: 0.85rem;">
                                 <strong style="color: var(--primary);">Conformal Prediction Set (90% Coverage Guarantee):</strong>
                                 <span style="font-family: monospace; color: #fff; margin-left: 0.35rem;" th:text="${prediction.conformalPredictionSet}">{positive}</span>
                             </div>
@@ -207,7 +100,7 @@
 
         <!-- ================= COMPUTER VISION TAB ================= -->
         <div id="tab-vision" class="tab-content">
-            <div class="grid-predict">
+            <div class="grid-layout grid-layout--equal">
                 <div class="card">
                     <h2>Vision Model &amp; Image Input</h2>
                     <form id="vision-predict-form"
@@ -317,7 +210,7 @@
 
         <!-- ================= NLP TEXT TAB ================= -->
         <div id="tab-nlp" class="tab-content">
-            <div class="grid-predict">
+            <div class="grid-layout grid-layout--equal">
                 <div class="card">
                     <h2>Natural Language Text Input</h2>
                     <form id="nlp-predict-form"
@@ -372,7 +265,7 @@
                             </div>
 
                             <!-- Conformal Set -->
-                            <div th:if="${nlpPrediction.conformalPredictionSet != null}" style="margin-top: 0.85rem; padding: 0.5rem 0.75rem; background: rgba(167, 139, 250, 0.12); border: 1px solid rgba(167, 139, 250, 0.35); border-radius: 6px; font-size: 0.85rem;">
+                            <div th:if="${nlpPrediction.conformalPredictionSet != null}" style="margin-top: 0.85rem; padding: 0.5rem 0.75rem; background: rgba(96, 165, 250, 0.12); border: 1px solid rgba(96, 165, 250, 0.35); border-radius: 6px; font-size: 0.85rem;">
                                 <strong style="color: var(--primary);">Conformal Prediction Set (90% Finite-Sample Coverage):</strong>
                                 <span style="font-family: monospace; color: #fff; margin-left: 0.35rem;" th:text="${nlpPrediction.conformalPredictionSet}">{Negative}</span>
                             </div>
