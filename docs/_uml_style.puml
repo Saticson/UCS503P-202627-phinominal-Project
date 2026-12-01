@@ -29,7 +29,7 @@ skinparam package {
 
 skinparam class {
     BackgroundColor #FFFFFF
-    HeaderBackgroundColor #1E293B
+    HeaderBackgroundColor #EFF6FF
     FontColor #0F172A
     AttributeFontColor #334155
     BorderColor #334155
