@@ -722,7 +722,7 @@ tr:hover td {
     margin-top: 0.5rem;
 }
 
-.checkbox-item {
+.checkbox-item, .checkbox-label {
     display: flex;
     align-items: center;
     gap: 0.5rem;
